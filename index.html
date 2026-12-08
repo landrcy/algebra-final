@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MAC1105 College Algebra — Final Exam Review</title>
+  <title>MAC1105 College Algebra — Final Exam Review (Easy + Hard)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <style>
@@ -47,7 +47,7 @@
     }
 
     .header-inner {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       padding: 13px 18px;
       display: flex;
@@ -130,18 +130,24 @@
     }
 
     main {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       padding: 18px 18px 72px;
     }
 
-    /* Filter Tabs */
+    /* Filter Bars */
+    .filters-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
     .filter-bar {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
+      padding-bottom: 2px;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -150,7 +156,7 @@
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 7px 13px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
@@ -167,6 +173,18 @@
       background: var(--accent-soft);
       color: var(--accent);
       border-color: var(--accent);
+    }
+
+    .tab-btn.diff-easy.active {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .tab-btn.diff-hard.active {
+      background: var(--red-soft);
+      color: #f87171;
+      border-color: var(--red);
     }
 
     /* Master Cheat Sheet */
@@ -205,13 +223,36 @@
       font-size: 0.8rem;
     }
 
+    /* Topic Group Header */
+    .topic-header {
+      margin: 22px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topic-header h2 {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .topic-header span {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
     /* Question Cards */
     .q-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px 20px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       transition: border-color 0.2s;
     }
 
@@ -250,15 +291,10 @@
       color: var(--accent);
     }
 
-    .tag-fr {
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-
-    .tag-ref {
-      background: var(--purple-soft);
-      color: var(--purple);
-    }
+    .tag-easy { background: var(--green-soft); color: var(--green); }
+    .tag-hard { background: var(--red-soft); color: #f87171; }
+    .tag-fr   { background: var(--amber-soft); color: var(--amber); }
+    .tag-ref  { background: var(--purple-soft); color: var(--purple); }
 
     .q-prompt {
       font-size: 0.97rem;
@@ -411,10 +447,10 @@
     <div class="header-inner">
       <div class="title-group">
         <h1>MAC1105 Final Exam Review</h1>
-        <p>Cumulative Practice · Modeled on your 51-Question Sample Final</p>
+        <p>16 Question Types · 1 Easy + 1 Hard Each · Modeled on Sample Final PDF</p>
       </div>
       <div class="score-controls">
-        <span id="scorePill" class="score-pill">0 / 24</span>
+        <span id="scorePill" class="score-pill">0 / 32</span>
         <button id="resetBtn" class="btn" type="button">Reset</button>
       </div>
     </div>
@@ -424,12 +460,19 @@
   </header>
 
   <main>
-    <div class="filter-bar" id="filterBar">
-      <button class="tab-btn active" data-unit="all">All (24)</button>
-      <button class="tab-btn" data-unit="1">Unit 1: Eq &amp; Circles (6)</button>
-      <button class="tab-btn" data-unit="2">Unit 2: Functions (7)</button>
-      <button class="tab-btn" data-unit="3">Unit 3: Quad &amp; Systems (5)</button>
-      <button class="tab-btn" data-unit="4">Unit 4: Exp &amp; Logs (6)</button>
+    <div class="filters-wrap">
+      <div class="filter-bar" id="unitBar">
+        <button class="tab-btn active" data-unit="all">All Units (32)</button>
+        <button class="tab-btn" data-unit="1">Unit 1: Eq &amp; Circles (8)</button>
+        <button class="tab-btn" data-unit="2">Unit 2: Functions (8)</button>
+        <button class="tab-btn" data-unit="3">Unit 3: Quad &amp; Systems (8)</button>
+        <button class="tab-btn" data-unit="4">Unit 4: Exp &amp; Logs (8)</button>
+      </div>
+      <div class="filter-bar" id="diffBar">
+        <button class="tab-btn active" data-diff="all">All Levels</button>
+        <button class="tab-btn diff-easy" data-diff="easy">Easy Only (16)</button>
+        <button class="tab-btn diff-hard" data-diff="hard">Hard Only (16)</button>
+      </div>
     </div>
 
     <details class="cheat-bar">
@@ -437,12 +480,12 @@
       <div class="cheat-grid">
         <div><strong>Distance Formula:</strong> <code>√((x₂−x₁)² + (y₂−y₁)²)</code></div>
         <div><strong>Circle Standard Form:</strong> <code>(x−h)² + (y−k)² = r²</code> → center <code>(h, k)</code>, radius <code>r</code></div>
-        <div><strong>Vertex / Max-Min:</strong> <code>x = −b/(2a)</code>, then plug into <code>f(x)</code> for the max/min value</div>
+        <div><strong>Vertex / Max-Min:</strong> <code>x = −b/(2a)</code>, then plug into <code>f(x)</code> for max/min value</div>
         <div><strong>Discriminant:</strong> <code>b² − 4ac &lt; 0</code> → no x-intercepts!</div>
-        <div><strong>Even vs Odd:</strong> Even = all even powers (y-axis sym). Odd = all odd powers &amp; no constant (origin sym).</div>
-        <div><strong>Inverse Function:</strong> Swap <code>x</code> and <code>y</code>, then solve for <code>y</code>. Passes Horizontal Line Test.</div>
-        <div><strong>3×3 System on TI-84:</strong> <code>2nd x⁻¹</code> (MATRIX) → EDIT <code>[A]</code> <code>3×4</code> → Quit → MATRIX → MATH → <code>B: rref([A])</code>!</div>
-        <div><strong>Logs &amp; Interest:</strong> <code>+</code> = TOP, <code>−</code> = BOTTOM; check log domains; <code>A = Pe^(rt)</code>; <code>ALPHA+Y=</code> for <code>n/d</code>.</div>
+        <div><strong>Symmetry:</strong> Replace <code>y→−y</code> (x-axis), <code>x→−x</code> (y-axis), both (origin)</div>
+        <div><strong>Inverse Function:</strong> Swap <code>x</code> and <code>y</code>, then solve for <code>y</code></div>
+        <div><strong>3×3 System on TI-84:</strong> <code>2nd x⁻¹</code> (MATRIX) → EDIT <code>[A]</code> <code>3×4</code> → Quit → MATRIX → MATH → <code>B: rref([A])</code></div>
+        <div><strong>Logs &amp; Interest:</strong> <code>+</code> = TOP, <code>−</code> = BOTTOM; check log domains; <code>A = Pe^(rt)</code>; <code>ALPHA+Y=</code> for <code>n/d</code></div>
       </div>
     </details>
 
@@ -461,11 +504,9 @@
   <script>
     const QUESTIONS = [
       // ================= UNIT 1 =================
+      // Type 1: Radical Equations (Sample #1 & #37)
       {
-        id: 1,
-        unit: "1",
-        ref: "Sample #1",
-        section: "Unit 1 · Radical Eq",
+        id: 1, unit: "1", topic: "1. Radical Equations", diff: "easy", ref: "Sample #1",
         prompt: "In the process of solving the radical equation below, which quadratic equation will you need to solve?",
         math: "x - 4 = \\sqrt{2x - 5}",
         twoCol: true,
@@ -476,44 +517,22 @@
           { letter: "D", tex: "x^2 + 10x + 21 = 0" }
         ],
         answer: "A",
-        explanation: "Square both sides: $(x - 4)^2 = 2x - 5 \\implies x^2 - 8x + 16 = 2x - 5$. Move everything to the left: $x^2 - 10x + 21 = 0$. (Don't forget the middle term $-8x$ when squaring $(x - 4)^2$!)"
+        explanation: "Square both sides: $(x - 4)^2 = 2x - 5 \\implies x^2 - 8x + 16 = 2x - 5$. Move everything left: $x^2 - 10x + 21 = 0$."
       },
       {
-        id: 2,
-        unit: "1",
-        type: "free",
-        ref: "Sample #37",
-        section: "Unit 1 · Double Radical",
-        prompt: "Solve the radical equation for x (remember to check for extraneous solutions!):",
+        id: 2, unit: "1", topic: "1. Radical Equations", diff: "hard", type: "free", ref: "Sample #37",
+        prompt: "Solve the double-radical equation for x (check for extraneous solutions!):",
         math: "\\sqrt{2x + 5} - \\sqrt{x + 6} = 1",
-        placeholder: "Enter x (e.g. 4)",
+        placeholder: "Enter x",
         displayAnswer: "10",
         expectedValues: [10],
         tolerance: 0.001,
-        explanation: "Isolate one radical: $\\sqrt{2x+5} = 1 + \\sqrt{x+6}$. Square both sides: $2x+5 = 1 + 2\\sqrt{x+6} + x + 6 \\implies x - 2 = 2\\sqrt{x+6}$. Square again: $x^2 - 4x + 4 = 4x + 24 \\implies x^2 - 8x - 20 = 0 \\implies (x-10)(x+2)=0$. Check: $x = 10$ gives $\\sqrt{25} - \\sqrt{16} = 1$ ✅; $x = -2$ gives $1 - 2 = -1$ ❌. Only $x = 10$!"
+        explanation: "Isolate one radical: $\\sqrt{2x+5} = 1 + \\sqrt{x+6}$. Square: $2x+5 = 1 + 2\\sqrt{x+6} + x + 6 \\implies x - 2 = 2\\sqrt{x+6}$. Square again: $x^2 - 4x + 4 = 4x + 24 \\implies x^2 - 8x - 20 = 0 \\implies (x-10)(x+2)=0$. Check: $x=10$ works ($5-4=1$); $x=-2$ fails ($1-2=-1$). Only $x = 10$!"
       },
+
+      // Type 2: Inequalities (Sample #23 & #16)
       {
-        id: 3,
-        unit: "1",
-        ref: "Sample #16",
-        section: "Unit 1 · Quad Inequality",
-        prompt: "Solve the quadratic inequality:",
-        math: "2x^2 + 3x - 9 \\le 0",
-        twoCol: true,
-        options: [
-          { letter: "A", tex: "(-\\infty, -3] \\cup \\left[\\frac{3}{2}, \\infty\\right)" },
-          { letter: "B", tex: "\\left[-3, \\frac{3}{2}\\right]" },
-          { letter: "C", tex: "\\left[-\\frac{3}{2}, 3\\right]" },
-          { letter: "D", tex: "\\left(-3, \\frac{3}{2}\\right)" }
-        ],
-        answer: "B",
-        explanation: "Factor: $(2x - 3)(x + 3) \\le 0$. Zeros are $x = -3$ and $x = \\frac{3}{2}$. Since the parabola opens up, it is $\\le 0$ BETWEEN the roots (with brackets for $\\le$): $\\left[-3, \\frac{3}{2}\\right]$."
-      },
-      {
-        id: 4,
-        unit: "1",
-        ref: "Sample #23",
-        section: "Unit 1 · Abs Value Ineq",
+        id: 3, unit: "1", topic: "2. Absolute Value & Quadratic Inequalities", diff: "easy", ref: "Sample #23",
         prompt: "Solve the absolute value inequality:",
         math: "|2x - 5| \\le 7",
         twoCol: true,
@@ -524,31 +543,67 @@
           { letter: "D", tex: "\\{-1, 6\\}" }
         ],
         answer: "C",
-        explanation: "Less-than absolute value means sandwich between $-7$ and $7$: $-7 \\le 2x - 5 \\le 7$. Add 5: $-2 \\le 2x \\le 12$. Divide by 2: $-1 \\le x \\le 6 \\implies [-1, 6]$."
+        explanation: "Less-than absolute value sandwiches between $-7$ and $7$: $-7 \\le 2x - 5 \\le 7 \\implies -2 \\le 2x \\le 12 \\implies [-1, 6]$."
       },
       {
-        id: 5,
-        unit: "1",
-        ref: "Sample #4",
-        section: "Unit 1 · Distance",
-        prompt: "Find the exact distance between the points:",
-        math: "(4, 3) \\quad \\text{and} \\quad (1, -2)",
+        id: 4, unit: "1", topic: "2. Absolute Value & Quadratic Inequalities", diff: "hard", ref: "Sample #16",
+        prompt: "Solve the quadratic inequality:",
+        math: "2x^2 + 3x - 9 \\le 0",
         twoCol: true,
         options: [
-          { letter: "A", tex: "\\sqrt{10}" },
-          { letter: "B", tex: "8" },
-          { letter: "C", tex: "34" },
-          { letter: "D", tex: "\\sqrt{34}" }
+          { letter: "A", tex: "(-\\infty, -3] \\cup \\left[\\frac{3}{2}, \\infty\\right)" },
+          { letter: "B", tex: "\\left[-3, \\frac{3}{2}\\right]" },
+          { letter: "C", tex: "\\left[-\\frac{3}{2}, 3\\right]" },
+          { letter: "D", tex: "\\left(-3, \\frac{3}{2}\\right)" }
         ],
-        answer: "D",
-        explanation: "$d = \\sqrt{(4 - 1)^2 + (3 - (-2))^2} = \\sqrt{3^2 + 5^2} = \\sqrt{9 + 25} = \\sqrt{34}$. (Watch the double negative $3 - (-2) = 5$!)"
+        answer: "B",
+        explanation: "Factor: $(2x - 3)(x + 3) \\le 0$. Roots are $-3$ and $\\frac{3}{2}$. Upward parabola is $\\le 0$ BETWEEN the roots: $\\left[-3, \\frac{3}{2}\\right]$."
+      },
+
+      // Type 3: Distance Formula (Sample #4)
+      {
+        id: 5, unit: "1", topic: "3. Distance Formula", diff: "easy", type: "free", ref: "Sample #4",
+        prompt: "Find the distance between the two points:",
+        math: "(1, 2) \\quad \\text{and} \\quad (4, 6)",
+        placeholder: "Enter distance",
+        displayAnswer: "5",
+        expectedValues: [5],
+        tolerance: 0.001,
+        explanation: "$d = \\sqrt{(4 - 1)^2 + (6 - 2)^2} = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$."
       },
       {
-        id: 6,
-        unit: "1",
-        ref: "Sample #7",
-        section: "Unit 1 · Circles",
-        prompt: "Find the center and radius of the circle:",
+        id: 6, unit: "1", topic: "3. Distance Formula", diff: "hard", ref: "Sample #4",
+        prompt: "Find the exact distance between the two points (watch negative signs!):",
+        math: "(-3, 5) \\quad \\text{and} \\quad (2, -4)",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "\\sqrt{26}" },
+          { letter: "B", tex: "14" },
+          { letter: "C", tex: "106" },
+          { letter: "D", tex: "\\sqrt{106}" }
+        ],
+        answer: "D",
+        explanation: "$d = \\sqrt{(2 - (-3))^2 + (-4 - 5)^2} = \\sqrt{5^2 + (-9)^2} = \\sqrt{25 + 81} = \\sqrt{106}$."
+      },
+
+      // Type 4: Circles (Sample #7)
+      {
+        id: 7, unit: "1", topic: "4. Circles (Center & Radius)", diff: "easy", ref: "Sample #7",
+        prompt: "Find the center and radius of the circle in standard form:",
+        math: "(x + 3)^2 + (y - 7)^2 = 16",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "\\text{center } (3, -7); \\; r = 4" },
+          { letter: "B", tex: "\\text{center } (-3, 7); \\; r = 4" },
+          { letter: "C", tex: "\\text{center } (-3, 7); \\; r = 16" },
+          { letter: "D", tex: "\\text{center } (3, -7); \\; r = 16" }
+        ],
+        answer: "B",
+        explanation: "Flip the signs inside $(x - h)^2 + (y - k)^2 = r^2$: center $(-3, 7)$, and $r = \\sqrt{16} = 4$."
+      },
+      {
+        id: 8, unit: "1", topic: "4. Circles (Center & Radius)", diff: "hard", ref: "Sample #7",
+        prompt: "Complete the square to find the center and radius of the circle:",
         math: "x^2 - 8x + y^2 + 4y - 5 = 0",
         twoCol: true,
         options: [
@@ -558,111 +613,95 @@
           { letter: "D", tex: "\\text{center } (4, -2); \\; r = \\sqrt{5}" }
         ],
         answer: "C",
-        explanation: "Complete the square: $(x^2 - 8x + 16) + (y^2 + 4y + 4) = 5 + 16 + 4 \\implies (x - 4)^2 + (y + 2)^2 = 25$. Flip signs for the center $(4, -2)$ and take the square root of 25 for $r = 5$."
+        explanation: "$(x^2 - 8x + 16) + (y^2 + 4y + 4) = 5 + 16 + 4 \\implies (x - 4)^2 + (y + 2)^2 = 25$. Center $(4, -2)$, $r = \\sqrt{25} = 5$."
       },
 
       // ================= UNIT 2 =================
+      // Type 5: Piecewise & Domain (Sample #44, #17, #18)
       {
-        id: 7,
-        unit: "2",
-        ref: "Sample #3",
-        section: "Unit 2 · Functions",
-        prompt: "Which of the following relations defines y as a function of x?",
-        math: "\\text{(Remember: no repeated } x\\text{-values with different } y\\text{'s!)}",
-        twoCol: false,
-        options: [
-          { letter: "A", tex: "\\{(-2, 4), (1, 3), (-2, 7), (5, 0)\\}" },
-          { letter: "B", tex: "\\{(0, 5), (5, 0), (0, -5), (2, 1)\\}" },
-          { letter: "C", tex: "\\{(-3, 6), (2, 6), (0, 6), (4, 1)\\}" },
-          { letter: "D", tex: "\\{(3, 1), (4, 2), (3, 5), (6, 2)\\}" }
-        ],
-        answer: "C",
-        explanation: "In Choice C, every $x$-value ($-3, 2, 0, 4$) is unique! Repeated $y$-values (like 6) are totally allowed — only repeated $x$-values break a function."
-      },
-      {
-        id: 8,
-        unit: "2",
-        ref: "Sample #45",
-        section: "Unit 2 · Even / Odd",
-        prompt: "Which of the following functions is an ODD function (symmetric about the origin)?",
-        math: "f(-x) = -f(x)",
-        twoCol: true,
-        options: [
-          { letter: "A", tex: "f(x) = x^3 + 5" },
-          { letter: "B", tex: "f(x) = x^2 - 5x" },
-          { letter: "C", tex: "f(x) = x^4 + 2x^2" },
-          { letter: "D", tex: "f(x) = x^3 - 5x" }
-        ],
-        answer: "D",
-        explanation: "A polynomial is odd when ALL terms have odd exponents and there is NO constant term. $f(-x) = (-x)^3 - 5(-x) = -x^3 + 5x = -(x^3 - 5x) = -f(x)$."
-      },
-      {
-        id: 9,
-        unit: "2",
-        ref: "Sample #17",
-        section: "Unit 2 · Domain",
-        prompt: "Find the domain of the radical function:",
-        math: "f(x) = \\sqrt{7 - x}",
-        twoCol: true,
-        options: [
-          { letter: "A", tex: "(-\\infty, 7)" },
-          { letter: "B", tex: "(-\\infty, 7]" },
-          { letter: "C", tex: "[7, \\infty)" },
-          { letter: "D", tex: "(7, \\infty)" }
-        ],
-        answer: "B",
-        explanation: "Inside an even root must be $\\ge 0$: $7 - x \\ge 0 \\implies 7 \\ge x \\implies x \\le 7$, which is $(-\\infty, 7]$. (Unlike logs, square roots INCLUDE $0$, so use a bracket!)"
-      },
-      {
-        id: 10,
-        unit: "2",
-        type: "free",
-        ref: "Sample #44",
-        section: "Unit 2 · Piecewise",
+        id: 9, unit: "2", topic: "5. Piecewise Functions & Domain", diff: "easy", type: "free", ref: "Sample #44",
         prompt: "Evaluate f(0) for the piecewise function:",
         math: "f(x) = \\begin{cases} 3x + 2 & \\text{for } x \\le -1 \\\\ 4 - 2x & \\text{for } x > -1 \\end{cases}",
         placeholder: "Enter f(0)",
         displayAnswer: "4",
         expectedValues: [4],
         tolerance: 0.001,
-        explanation: "Check which piece $x = 0$ belongs to: since $0 > -1$, use the bottom rule: $f(0) = 4 - 2(0) = 4$."
+        explanation: "Since $0 > -1$, use the bottom piece: $f(0) = 4 - 2(0) = 4$."
       },
       {
-        id: 11,
-        unit: "2",
-        type: "free",
-        ref: "Sample #41",
-        section: "Unit 2 · Composition",
+        id: 10, unit: "2", topic: "5. Piecewise Functions & Domain", diff: "hard", ref: "Sample #17 & #18",
+        prompt: "Find the domain of the combined radical + rational function:",
+        math: "f(x) = \\frac{\\sqrt{7 - x}}{x - 2}",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "(-\\infty, 7]" },
+          { letter: "B", tex: "(-\\infty, 2) \\cup (2, 7]" },
+          { letter: "C", tex: "(-\\infty, 2) \\cup (2, 7)" },
+          { letter: "D", tex: "[7, \\infty)" }
+        ],
+        answer: "B",
+        explanation: "Two rules: (1) inside the square root $7 - x \\ge 0 \\implies x \\le 7$, and (2) denominator $x - 2 \\neq 0 \\implies x \\neq 2$. Together: $(-\\infty, 2) \\cup (2, 7]$."
+      },
+
+      // Type 6: Transformations & Symmetry (Sample #42 & #25)
+      {
+        id: 11, unit: "2", topic: "6. Transformations & Symmetry", diff: "easy", ref: "Sample #42",
+        prompt: "Suppose the point (−4, 10) is on the graph of y = f(x). Find the corresponding point on:",
+        math: "y = \\frac{1}{2}f(x)",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "(-4, 5)" },
+          { letter: "B", tex: "(-2, 10)" },
+          { letter: "C", tex: "(-2, 5)" },
+          { letter: "D", tex: "(-4, 20)" }
+        ],
+        answer: "A",
+        explanation: "A multiplier OUTSIDE $f(x)$ only changes the $y$-coordinate! Keep $x = -4$ and multiply $y$: $\\frac{1}{2}(10) = 5 \\implies (-4, 5)$."
+      },
+      {
+        id: 12, unit: "2", topic: "6. Transformations & Symmetry", diff: "hard", ref: "Sample #25",
+        prompt: "Which type(s) of symmetry does the graph of the equation below possess?",
+        math: "5y^2 = 3x^3 - 7",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "x\\text{-axis only}" },
+          { letter: "B", tex: "y\\text{-axis only}" },
+          { letter: "C", tex: "\\text{origin only}" },
+          { letter: "D", tex: "\\text{no symmetry}" }
+        ],
+        answer: "A",
+        explanation: "Test $x$-axis symmetry (replace $y$ with $-y$): $5(-y)^2 = 5y^2$ (unchanged ✅). Test $y$-axis (replace $x$ with $-x$): $3(-x)^3 = -3x^3$ (changes ❌). Origin also changes ❌. So $x$-axis only!"
+      },
+
+      // Type 7: Function Composition (Sample #41 & #11)
+      {
+        id: 13, unit: "2", topic: "7. Function Composition", diff: "easy", type: "free", ref: "Sample #41",
         prompt: "Find (g ∘ f)(4) given:",
         math: "f(x) = \\frac{36}{x + 5} \\quad \\text{and} \\quad g(x) = \\sqrt{x}",
         placeholder: "Enter value",
         displayAnswer: "2",
         expectedValues: [2],
         tolerance: 0.001,
-        explanation: "$(g \\circ f)(4) = g(f(4))$. First find $f(4) = \\frac{36}{4 + 5} = \\frac{36}{9} = 4$. Then plug into $g$: $g(4) = \\sqrt{4} = 2$."
+        explanation: "Find $f(4) = \\frac{36}{4 + 5} = 4$, then plug into $g$: $g(4) = \\sqrt{4} = 2$."
       },
       {
-        id: 12,
-        unit: "2",
-        ref: "Sample #33",
-        section: "Unit 2 · Diff Quotient",
-        prompt: "Let f(x) = 3x² − 2x + 4. Find and simplify the difference quotient:",
-        math: "\\frac{f(x + h) - f(x)}{h}",
+        id: 14, unit: "2", topic: "7. Function Composition", diff: "hard", ref: "Sample #11",
+        prompt: "Find and simplify (g ∘ f)(x) given:",
+        math: "f(x) = 2 - x \\quad \\text{and} \\quad g(x) = -2x^2 - x + 3",
         twoCol: true,
         options: [
-          { letter: "A", tex: "6x + 3h + 2" },
-          { letter: "B", tex: "6x + 3h - 2" },
-          { letter: "C", tex: "3x + 3h - 2" },
-          { letter: "D", tex: "6x + h - 2" }
+          { letter: "A", tex: "-2x^2 + 7x - 7" },
+          { letter: "B", tex: "-2x^2 + 9x - 7" },
+          { letter: "C", tex: "2x^2 - 9x + 7" },
+          { letter: "D", tex: "-2x^2 + 9x - 3" }
         ],
         answer: "B",
-        explanation: "$f(x+h) = 3(x^2 + 2xh + h^2) - 2(x + h) + 4 = 3x^2 + 6xh + 3h^2 - 2x - 2h + 4$. Subtract $f(x)$: $6xh + 3h^2 - 2h$. Divide every term by $h$: $6x + 3h - 2$."
+        explanation: "$g(2 - x) = -2(2 - x)^2 - (2 - x) + 3 = -2(4 - 4x + x^2) - 2 + x + 3 = -8 + 8x - 2x^2 + x + 1 = -2x^2 + 9x - 7$."
       },
+
+      // Type 8: Inverses & Difference Quotient (Sample #31 & #33)
       {
-        id: 13,
-        unit: "2",
-        ref: "Sample #31",
-        section: "Unit 2 · Inverse",
+        id: 15, unit: "2", topic: "8. Inverses & Difference Quotient", diff: "easy", ref: "Sample #31",
         prompt: "Find the inverse function f⁻¹(x) for:",
         math: "f(x) = \\frac{5}{x - 2}",
         twoCol: true,
@@ -673,29 +712,27 @@
           { letter: "D", tex: "f^{-1}(x) = \\frac{x - 2}{5}" }
         ],
         answer: "A",
-        explanation: "Swap $x$ and $y$: $x = \\frac{5}{y - 2}$. Multiply by $(y-2)$ and divide by $x$: $y - 2 = \\frac{5}{x} \\implies y = \\frac{5}{x} + 2$."
+        explanation: "Swap $x$ and $y$: $x = \\frac{5}{y - 2} \\implies y - 2 = \\frac{5}{x} \\implies y = \\frac{5}{x} + 2$."
+      },
+      {
+        id: 16, unit: "2", topic: "8. Inverses & Difference Quotient", diff: "hard", ref: "Sample #33",
+        prompt: "Let f(x) = 3x² − 2x + 4. Find and simplify the difference quotient:",
+        math: "\\frac{f(x + h) - f(x)}{h}",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "6x + 3h + 2" },
+          { letter: "B", tex: "6x + 3h - 2" },
+          { letter: "C", tex: "3x + 3h - 2" },
+          { letter: "D", tex: "6x + h - 2" }
+        ],
+        answer: "B",
+        explanation: "$f(x+h) - f(x) = [3(x^2 + 2xh + h^2) - 2(x + h) + 4] - [3x^2 - 2x + 4] = 6xh + 3h^2 - 2h$. Divide by $h$: $6x + 3h - 2$."
       },
 
       // ================= UNIT 3 =================
+      // Type 9: Vertex & Max/Min (Sample #8 & #6)
       {
-        id: 14,
-        unit: "3",
-        type: "free",
-        ref: "Sample #6",
-        section: "Unit 3 · Max Revenue",
-        prompt: "Revenue (in millions of dollars) is modeled by the function below, where x is items sold. What is the MAXIMUM revenue (in millions)?",
-        math: "p(x) = -x^2 + 20x + 150",
-        placeholder: "e.g. 180",
-        displayAnswer: "250",
-        expectedValues: [250],
-        tolerance: 0.01,
-        explanation: "Find the vertex $x = -\\frac{b}{2a} = -\\frac{20}{2(-1)} = 10$. Plug $x = 10$ back in for the max revenue: $p(10) = -(10)^2 + 20(10) + 150 = -100 + 200 + 150 = 250$ million!"
-      },
-      {
-        id: 15,
-        unit: "3",
-        ref: "Sample #8",
-        section: "Unit 3 · Vertex Form",
+        id: 17, unit: "3", topic: "9. Vertex Form & Max Revenue", diff: "easy", ref: "Sample #8",
         prompt: "Determine whether the function has a minimum or maximum value, and find that value:",
         math: "f(x) = -4(x + 3)^2 + 5",
         twoCol: true,
@@ -706,13 +743,36 @@
           { letter: "D", tex: "\\text{Minimum value of } -3" }
         ],
         answer: "C",
-        explanation: "In vertex form $a(x - h)^2 + k$, $a = -4 < 0$ so the parabola opens DOWN (has a MAXIMUM). The max value is always the $y$-coordinate $k = 5$ (not $h = -3$!)."
+        explanation: "$a = -4 < 0$ means the parabola opens DOWN (has a MAXIMUM). The max value is always $k = 5$ (the $y$-value of the vertex)."
       },
       {
-        id: 16,
-        unit: "3",
-        ref: "Sample #36",
-        section: "Unit 3 · x-Intercepts",
+        id: 18, unit: "3", topic: "9. Vertex Form & Max Revenue", diff: "hard", type: "free", ref: "Sample #6",
+        prompt: "Revenue (in millions of dollars) is given below, where x is items sold. What is the MAXIMUM revenue (in millions)?",
+        math: "p(x) = -x^2 + 20x + 150",
+        placeholder: "e.g. 180",
+        displayAnswer: "250",
+        expectedValues: [250],
+        tolerance: 0.01,
+        explanation: "Vertex $x = -\\frac{b}{2a} = -\\frac{20}{2(-1)} = 10$. Plug in: $p(10) = -(10)^2 + 20(10) + 150 = -100 + 200 + 150 = 250$ million!"
+      },
+
+      // Type 10: Quadratic x-Intercepts (Sample #36)
+      {
+        id: 19, unit: "3", topic: "10. Quadratic x-Intercepts", diff: "easy", ref: "Sample #36",
+        prompt: "Find the x-intercepts for the graph of:",
+        math: "f(x) = x^2 - 5x + 6",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "(-2, 0) \\text{ and } (-3, 0)" },
+          { letter: "B", tex: "(2, 0) \\text{ and } (3, 0)" },
+          { letter: "C", tex: "(1, 0) \\text{ and } (6, 0)" },
+          { letter: "D", tex: "\\text{no } x\\text{-intercepts}" }
+        ],
+        answer: "B",
+        explanation: "Set $x^2 - 5x + 6 = 0 \\implies (x - 2)(x - 3) = 0 \\implies x = 2, 3$, giving $(2, 0)$ and $(3, 0)$."
+      },
+      {
+        id: 20, unit: "3", topic: "10. Quadratic x-Intercepts", diff: "hard", ref: "Sample #36",
         prompt: "Find the x-intercepts for the graph of:",
         math: "f(x) = 2x^2 - 3x + 5",
         twoCol: true,
@@ -723,27 +783,22 @@
           { letter: "D", tex: "\\text{no } x\\text{-intercepts}" }
         ],
         answer: "D",
-        explanation: "Check the discriminant first: $b^2 - 4ac = (-3)^2 - 4(2)(5) = 9 - 40 = -31 < 0$. A negative discriminant means no real solutions → no $x$-intercepts!"
+        explanation: "Check discriminant: $b^2 - 4ac = (-3)^2 - 4(2)(5) = 9 - 40 = -31 < 0$. Negative discriminant → no real roots → no $x$-intercepts!"
       },
+
+      // Type 11: 2x2 Linear Systems (Sample #32)
       {
-        id: 17,
-        unit: "3",
-        type: "free",
-        ref: "Sample #24",
-        section: "Unit 3 · 3×3 System",
-        prompt: "Find the value of x in the solution to the 3×3 system (try TI-84 rref([A])!):",
-        math: "\\begin{cases} 2x - y + z = 5 \\\\ x + 2y - z = 2 \\\\ 3x + y + 2z = 11 \\end{cases}",
+        id: 21, unit: "3", topic: "11. 2×2 Linear Systems", diff: "easy", type: "free", ref: "Sample #32",
+        prompt: "Find the value of x in the solution to the 2×2 system:",
+        math: "\\begin{cases} x + y = 9 \\\\ x - y = 3 \\end{cases}",
         placeholder: "Enter x",
-        displayAnswer: "2",
-        expectedValues: [2],
+        displayAnswer: "6",
+        expectedValues: [6],
         tolerance: 0.001,
-        explanation: "Add Eq 1 + Eq 2 to eliminate $z$: $3x + y = 7$. Or on TI-84: enter $3\\times 4$ matrix <code>[2 -1 1 5; 1 2 -1 2; 3 1 2 11]</code> and run <code>rref([A])</code> → $(x, y, z) = (2, 1, 2)$, so $x = 2$!"
+        explanation: "Add the two equations together: $(x + y) + (x - y) = 9 + 3 \\implies 2x = 12 \\implies x = 6$."
       },
       {
-        id: 18,
-        unit: "3",
-        ref: "Sample #32",
-        section: "Unit 3 · 2×2 Systems",
+        id: 22, unit: "3", topic: "11. 2×2 Linear Systems", diff: "hard", ref: "Sample #32",
         prompt: "How many solutions does the following system have?",
         math: "\\begin{cases} 4x - 2y = 10 \\\\ y = 2x - 5 \\end{cases}",
         twoCol: true,
@@ -754,47 +809,72 @@
           { letter: "D", tex: "\\text{infinitely many}" }
         ],
         answer: "D",
-        explanation: "Solve the first equation for $y$: $-2y = -4x + 10 \\implies y = 2x - 5$. Both equations are the EXACT same line, so there are infinitely many solutions!"
+        explanation: "Rewrite Eq 1 for $y$: $-2y = -4x + 10 \\implies y = 2x - 5$. Both equations are the EXACT same line → infinitely many solutions!"
+      },
+
+      // Type 12: 3x3 Linear Systems (Sample #24)
+      {
+        id: 23, unit: "3", topic: "12. 3×3 Linear Systems (TI-84 rref)", diff: "easy", type: "free", ref: "Sample #24",
+        prompt: "Find the value of z in the system:",
+        math: "\\begin{cases} x + y + z = 6 \\\\ y + 2z = 5 \\\\ 3z = 6 \\end{cases}",
+        placeholder: "Enter z",
+        displayAnswer: "2",
+        expectedValues: [2],
+        tolerance: 0.001,
+        explanation: "Look straight at the bottom equation: $3z = 6 \\implies z = 2$! (Always scan for an easy equation first.)"
+      },
+      {
+        id: 24, unit: "3", topic: "12. 3×3 Linear Systems (TI-84 rref)", diff: "hard", type: "free", ref: "Sample #24",
+        prompt: "Find the value of x in the 3×3 system (practice TI-84 rref([A])!):",
+        math: "\\begin{cases} 2x - y + z = 5 \\\\ x + 2y - z = 2 \\\\ 3x + y + 2z = 11 \\end{cases}",
+        placeholder: "Enter x",
+        displayAnswer: "2",
+        expectedValues: [2],
+        tolerance: 0.001,
+        explanation: "Enter $3\\times 4$ matrix <code>[2 -1 1 5; 1 2 -1 2; 3 1 2 11]</code> in TI-84 MATRIX → EDIT <code>[A]</code>, then run <code>rref([A])</code> → $(x, y, z) = (2, 1, 2)$, so $x = 2$!"
       },
 
       // ================= UNIT 4 =================
+      // Type 13: Evaluating Logs & Change of Base (Sample #19 & #20)
       {
-        id: 19,
-        unit: "4",
-        ref: "Sample #15",
-        section: "Unit 4 · Exp Equation",
-        prompt: "Solve and express the exact solution set in terms of natural logarithms:",
-        math: "5^{3x - 1} = 8",
+        id: 25, unit: "4", topic: "13. Evaluating Logs & Change of Base", diff: "easy", type: "free", ref: "Sample #19",
+        prompt: "Evaluate without a calculator:",
+        math: "\\log_4\\!\\left(\\frac{1}{16}\\right)",
+        placeholder: "Enter integer",
+        displayAnswer: "-2",
+        expectedValues: [-2],
+        tolerance: 0.001,
+        explanation: "Ask: 4 to what power gives $\\frac{1}{16}$? Since $4^2 = 16$, $4^{-2} = \\frac{1}{16}$, so the answer is $-2$."
+      },
+      {
+        id: 26, unit: "4", topic: "13. Evaluating Logs & Change of Base", diff: "hard", type: "free", ref: "Sample #20",
+        prompt: "Use the change of base formula to evaluate the log below, rounded to FOUR decimal places:",
+        math: "\\log_5 12",
+        placeholder: "e.g. 1.2925",
+        displayAnswer: "1.5440",
+        expectedValues: [1.5440],
+        tolerance: 0.0006,
+        explanation: "Change of base: $\\log_5 12 = \\frac{\\ln 12}{\\ln 5} \\approx 1.543959 \\approx 1.5440$."
+      },
+
+      // Type 14: Expanding & Condensing Logs (Sample #39 & #30)
+      {
+        id: 27, unit: "4", topic: "14. Expanding & Condensing Logs", diff: "easy", ref: "Sample #39",
+        prompt: "Expand and evaluate where possible:",
+        math: "\\log_3(81x^2)",
         twoCol: true,
         options: [
-          { letter: "A", tex: "\\left\\{\\frac{\\ln 8 + \\ln 5}{3\\ln 5}\\right\\}" },
-          { letter: "B", tex: "\\left\\{\\frac{\\ln 8 - \\ln 5}{3\\ln 5}\\right\\}" },
-          { letter: "C", tex: "\\left\\{\\frac{\\ln 8}{3\\ln 5}\\right\\}" },
-          { letter: "D", tex: "\\left\\{\\frac{8 + \\ln 5}{3\\ln 5}\\right\\}" }
+          { letter: "A", tex: "\\log_3 81 \\cdot \\log_3(x^2)" },
+          { letter: "B", tex: "4 + 2\\log_3 x" },
+          { letter: "C", tex: "4\\log_3(x^2)" },
+          { letter: "D", tex: "27 + 2\\log_3 x" }
         ],
-        answer: "A",
-        explanation: "Take $\\ln$: $(3x - 1)\\ln 5 = \\ln 8 \\implies 3x\\ln 5 - \\ln 5 = \\ln 8 \\implies 3x\\ln 5 = \\ln 8 + \\ln 5 \\implies x = \\frac{\\ln 8 + \\ln 5}{3\\ln 5}$."
+        answer: "B",
+        explanation: "Product becomes `+`: $\\log_3 81 + \\log_3(x^2) = 4 + 2\\log_3 x$ (since $3^4 = 81$)."
       },
       {
-        id: 20,
-        unit: "4",
-        type: "free",
-        ref: "Sample #34",
-        section: "Unit 4 · Like Bases",
-        prompt: "Solve for x (fraction or decimal):",
-        math: "8^{2x} = \\left(\\frac{1}{2}\\right)^{4x - 5}",
-        placeholder: "e.g. 2/3 or 0.75",
-        displayAnswer: "\\frac{1}{2}",
-        expectedValues: [0.5],
-        tolerance: 0.005,
-        explanation: "Rewrite both sides in base 2: $(2^3)^{2x} = (2^{-1})^{4x - 5} \\implies 2^{6x} = 2^{-4x + 5} \\implies 6x = -4x + 5 \\implies 10x = 5 \\implies x = \\frac{1}{2}$."
-      },
-      {
-        id: 21,
-        unit: "4",
-        ref: "Sample #30",
-        section: "Unit 4 · Expand Logs",
-        prompt: "Expand completely:",
+        id: 28, unit: "4", topic: "14. Expanding & Condensing Logs", diff: "hard", ref: "Sample #30",
+        prompt: "Expand completely (watch BOTH factors in the denominator!):",
         math: "\\log_5\\!\\left(\\frac{\\sqrt[4]{7}}{a^3 b}\\right)",
         twoCol: false,
         options: [
@@ -806,30 +886,25 @@
         answer: "B",
         explanation: "$\\sqrt[4]{7} = 7^{1/4}$ goes on top (`+`), and BOTH $a^3$ and $b$ are on the bottom so BOTH get minus signs: $\\frac{1}{4}\\log_5 7 - 3\\log_5 a - \\log_5 b$."
       },
+
+      // Type 15: Log & Exponential Equations (Sample #35 & #49)
       {
-        id: 22,
-        unit: "4",
-        ref: "Sample #40",
-        section: "Unit 4 · Condense Logs",
-        prompt: "Condense to a single logarithm:",
-        math: "\\frac{1}{2}\\log_b x - 3\\log_b y - \\log_b z",
+        id: 29, unit: "4", topic: "15. Log & Exponential Equations", diff: "easy", ref: "Sample #35",
+        prompt: "Solve for x (exact answer):",
+        math: "3\\ln(4x) = 6",
         twoCol: true,
         options: [
-          { letter: "A", tex: "\\log_b\\!\\left(\\frac{z\\sqrt{x}}{y^3}\\right)" },
-          { letter: "B", tex: "\\log_b\\!\\left(\\frac{\\sqrt{x}}{y^3 z}\\right)" },
-          { letter: "C", tex: "\\log_b\\!\\left(\\sqrt{x} - y^3 - z\\right)" },
-          { letter: "D", tex: "\\log_b\\!\\left(\\frac{x^2}{y^3 z}\\right)" }
+          { letter: "A", tex: "\\{e^2\\}" },
+          { letter: "B", tex: "\\{e^{1/2}\\}" },
+          { letter: "C", tex: "\\left\\{\\frac{e^2}{4}\\right\\}" },
+          { letter: "D", tex: "\\left\\{\\frac{2}{\\ln 4}\\right\\}" }
         ],
-        answer: "B",
-        explanation: "`+` goes on TOP ($\\sqrt{x}$); BOTH `−` terms go on the BOTTOM ($y^3$ and $z$): $\\log_b\\left(\\frac{\\sqrt{x}}{y^3 z}\\right)$."
+        answer: "C",
+        explanation: "Divide by 3 FIRST: $\\ln(4x) = 2 \\implies e^2 = 4x \\implies x = \\frac{e^2}{4}$."
       },
       {
-        id: 23,
-        unit: "4",
-        type: "free",
-        ref: "Sample #49",
-        section: "Unit 4 · Log Equation",
-        prompt: "Solve for x (remember to check domain!):",
+        id: 30, unit: "4", topic: "15. Log & Exponential Equations", diff: "hard", type: "free", ref: "Sample #49",
+        prompt: "Solve for x (condense first and check domain!):",
         math: "\\log x + \\log(x - 3) = 1",
         placeholder: "Enter x",
         displayAnswer: "5",
@@ -837,23 +912,32 @@
         tolerance: 0.001,
         explanation: "Condense: $\\log(x(x - 3)) = 1 \\implies 10^1 = x^2 - 3x \\implies x^2 - 3x - 10 = 0 \\implies (x - 5)(x + 2) = 0$. Reject $x = -2$ since $\\log(-2)$ is undefined → only $x = 5$!"
       },
+
+      // Type 16: Compound Interest (Sample #27 & #28)
       {
-        id: 24,
-        unit: "4",
-        type: "free",
-        ref: "Sample #27",
-        section: "Unit 4 · Interest",
+        id: 31, unit: "4", topic: "16. Compound Interest", diff: "easy", type: "free", ref: "Sample #27",
         prompt: "Find the accumulated value of $6,000 after 8 years at 5.5% compounded continuously (round to the nearest dollar):",
         math: "A = Pe^{rt}",
         placeholder: "Dollars (e.g. 8450)",
         displayAnswer: "\\$9,316",
         expectedValues: [9316],
         tolerance: 1,
-        explanation: "Plug into $A = Pe^{rt}$: $A = 6000e^{0.055(8)} = 6000e^{0.44} \\approx &#36;9,316.24 \\approx &#36;9,316$."
+        explanation: "$A = 6000e^{0.055(8)} = 6000e^{0.44} \\approx &#36;9,316.24 \\approx &#36;9,316$."
+      },
+      {
+        id: 32, unit: "4", topic: "16. Compound Interest", diff: "hard", type: "free", ref: "Sample #28",
+        prompt: "A sum of $3,500 is invested at an annual rate of 8%. Find the balance after 5 years subject to quarterly compounding (round to the nearest dollar):",
+        math: "A = P\\left(1 + \\frac{r}{n}\\right)^{nt}",
+        placeholder: "Dollars (e.g. 4850)",
+        displayAnswer: "\\$5,201",
+        expectedValues: [5201],
+        tolerance: 1,
+        explanation: "Quarterly means $n = 4$: $A = 3500\\left(1 + \\frac{0.08}{4}\\right)^{4(5)} = 3500(1.02)^{20} \\approx &#36;5,200.82 \\approx &#36;5,201$."
       }
     ];
 
     let currentUnit = "all";
+    let currentDiff = "all";
     let activeList = [...QUESTIONS];
     let state = {}; // id -> { correct: boolean }
 
@@ -933,16 +1017,29 @@
       const container = document.getElementById("quizContainer");
       container.innerHTML = "";
 
+      let lastTopic = null;
+
       activeList.forEach((q, idx) => {
+        if (q.topic !== lastTopic) {
+          lastTopic = q.topic;
+          const header = document.createElement("div");
+          header.className = "topic-header";
+          header.innerHTML = `<h2>${q.topic}</h2><span>Unit ${q.unit}</span>`;
+          container.appendChild(header);
+        }
+
         const card = document.createElement("section");
         card.className = "q-card";
         card.id = `q-card-${q.id}`;
 
         const meta = document.createElement("div");
         meta.className = "q-meta";
+        const diffBadge = q.diff === "easy"
+          ? `<span class="tag tag-easy">Easy</span>`
+          : `<span class="tag tag-hard">Hard</span>`;
         const frBadge = q.type === "free" ? `<span class="tag tag-fr">Free Response</span>` : "";
         const refBadge = q.ref ? `<span class="tag tag-ref">${q.ref}</span>` : "";
-        meta.innerHTML = `<span class="q-num">Question ${idx + 1} of ${activeList.length}</span><div class="tag-group"><span class="tag">${q.section}</span>${refBadge}${frBadge}</div>`;
+        meta.innerHTML = `<span class="q-num">Question ${idx + 1} of ${activeList.length}</span><div class="tag-group">${diffBadge}${refBadge}${frBadge}</div>`;
         card.appendChild(meta);
 
         const prompt = document.createElement("div");
@@ -1063,25 +1160,38 @@
       updateHeader();
     }
 
-    function applyFilter(unit) {
-      currentUnit = unit;
-      activeList = unit === "all" ? [...QUESTIONS] : QUESTIONS.filter(q => q.unit === unit);
+    function applyFilters() {
+      activeList = QUESTIONS.filter(q =>
+        (currentUnit === "all" || q.unit === currentUnit) &&
+        (currentDiff === "all" || q.diff === currentDiff)
+      );
       state = {};
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.unit === unit);
+      document.querySelectorAll("#unitBar .tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.unit === currentUnit);
+      });
+      document.querySelectorAll("#diffBar .tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.diff === currentDiff);
       });
       renderQuiz();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.getElementById("filterBar").addEventListener("click", (e) => {
+    document.getElementById("unitBar").addEventListener("click", (e) => {
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
-      applyFilter(btn.dataset.unit);
+      currentUnit = btn.dataset.unit;
+      applyFilters();
     });
 
-    document.getElementById("resetBtn").addEventListener("click", () => applyFilter(currentUnit));
-    document.getElementById("restartAllBtn").addEventListener("click", () => applyFilter(currentUnit));
+    document.getElementById("diffBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      currentDiff = btn.dataset.diff;
+      applyFilters();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", applyFilters);
+    document.getElementById("restartAllBtn").addEventListener("click", applyFilters);
 
     document.getElementById("retryMissedBtn").addEventListener("click", () => {
       activeList = activeList.filter(q => !state[q.id] || !state[q.id].correct);
